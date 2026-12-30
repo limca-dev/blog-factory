@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      <data:blog.title/> — Free AI Tools, Quick Tech Hacks &amp; Software Alternatives
+    <b:elseif cond='data:view.isSingleItem'/>
+      <data:blog.pageName/> | <data:blog.title/>
+    <b:else/>
+      <data:blog.pageTitle/>
+    </b:if>
+  </title>
+
+  <!-- =========================================================================
+       FAST-CASH HEAD VERIFICATION & GLOBAL TAGS (OPTIONAL):
+       Cole aqui meta tags de verificação da Monetag / Adcash ou script global
+       da Adsterra Social Bar (lembre: nunca empilhe 2 popunders simultâneos).
+       ========================================================================= -->
+
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+    :root {
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --radius: 12px;
+      --max-w: 1140px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-decoration: none; transition: color 0.16s ease; }
+    a:hover { color: var(--accent); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Header */
+    .vs-header {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .vs-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .vs-brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vs-brand:hover { color: #34D399; text-decoration: none; }
+    .vs-brand-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .vs-nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .vs-nav a { color: #CBD5E1; font-size: 0.9rem; font-weight: 600; }
+    .vs-nav a:hover { color: #34D399; text-decoration: none; }
+
+    /* Hybrid Fast-Cash Ad Zones (collapse cleanly while empty) */
+    .vs-ad-zone:empty, .vs-ad-zone .widget:empty { display: none; margin: 0; padding: 0; }
+    .vs-ad-top { max-width: var(--max-w); margin: 14px auto 0; padding: 0 20px; text-align: center; }
+    .vs-ad-inline { margin: 24px 0; text-align: center; }
+
+    /* Layout Grid */
+    .vs-shell {
+      max-width: var(--max-w);
+      margin: 24px auto 52px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 32px;
+      align-items: start;
+    }
+    .vs-main { min-width: 0; }
+    .vs-sidebar { position: sticky; top: 78px; display: flex; flex-direction: column; gap: 20px; }
+    .vs-side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .vs-side-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    /* Feed Cards */
+    .vs-feed { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .vs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .vs-card:hover { border-color: #A7F3D0; box-shadow: 0 8px 22px rgba(5, 150, 105, 0.07); }
+    .vs-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .vs-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .vs-card h2 { margin: 0 0 8px; font-size: 1.38rem; line-height: 1.28; letter-spacing: -0.02em; }
+    .vs-card h2 a { color: var(--ink); }
+    .vs-card h2 a:hover { color: var(--accent-dark); text-decoration: none; }
+    .vs-excerpt { color: var(--muted); margin: 0 0 12px; font-size: 0.95rem; }
+
+    /* Single Article + Shared Blog Factory Content Blocks */
+    .vs-article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+    }
+    .vs-article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+    .vs-article-body { max-width: 72ch; }
+    .vs-article-body h2 { margin: 28px 0 10px; font-size: 1.38rem; padding-top: 8px; border-top: 1px solid var(--border); }
+    .vs-article-body h3 { margin: 20px 0 8px; font-size: 1.12rem; }
+    .vs-article-body p { margin: 0 0 15px; }
+    .vs-article-body ul, .vs-article-body ol { margin: 0 0 16px; padding-left: 22px; }
+    .vs-article-body li { margin-bottom: 7px; }
+
+    .tr-cover { margin: 0 0 22px; }
+    .tr-cover img { width: 100%; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); }
+    .tr-disclosure { background: #F1F5F9; border-left: 3px solid #64748B; padding: 11px 15px; border-radius: 6px; font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .tr-bluf { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 15px 18px; border-radius: 8px; margin: 18px 0 22px; }
+    .tr-takeaways { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px 20px; margin: 20px 0 24px; }
+    .tr-takeaways h3 { margin-top: 0; color: var(--accent-dark); font-size: 1.02rem; }
+    .tr-callout { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 13px 16px; border-radius: 8px; margin: 18px 0; font-size: 0.95rem; }
+    .tr-table-wrap { width: 100%; overflow-x: auto; margin: 22px 0; border-radius: 10px; border: 1px solid var(--border); }
+    .tr-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: var(--surface); }
+    .tr-table th { background: #F1F5F9; text-align: left; padding: 11px 13px; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .tr-table td { padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .tr-table tr:last-child td { border-bottom: none; }
+    pre { background: #0F172A; color: #E2E8F0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.87rem; margin: 16px 0; }
+    code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.88em; background: #F1F5F9; padding: 2px 6px; border-radius: 5px; }
+    pre code { background: transparent; padding: 0; }
+
+    .vs-pager { display: flex; justify-content: space-between; margin-top: 24px; gap: 12px; }
+    .vs-pager a { background: var(--surface); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .vs-footer { background: #0F172A; color: #CBD5E1; padding: 32px 20px; font-size: 0.88rem; }
+    .vs-footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .vs-footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .vs-footer-links a { color: #E2E8F0; }
+    .vs-footer-links a:hover { color: #34D399; }
+
+    @media (max-width: 920px) {
+      .vs-shell { grid-template-columns: 1fr; }
+      .vs-sidebar { position: static; }
+      .vs-article { padding: 20px 16px; }
+    }
+  ]]></b:skin>
+</head>
+<body>
+  <header class='vs-header' role='banner'>
+    <div class='vs-header-inner'>
+      <a class='vs-brand' expr:href='data:blog.homepageUrl'>
+        <data:blog.title/>
+        <span class='vs-brand-badge'>FAST TOOLS</span>
+      </a>
+      <nav aria-label='Primary Categories' class='vs-nav'>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/Free%20AI%20Tools&quot;'>Free AI Tools</a>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/Quick%20Tech%20Hacks&quot;'>Tech Hacks</a>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/Free%20Alternatives&quot;'>Free Alternatives</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/about-us.html&quot;'>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hybrid Zone 1: Adsterra Native Banner / Top Leaderboard -->
+  <div class='vs-ad-top vs-ad-zone'>
+    <b:section id='ad-adsterra-top' maxwidgets='2' name='Adsterra Top Banner / Native' showaddelement='yes'/>
+  </div>
+
+  <div class='vs-shell'>
+    <main class='vs-main' role='main'>
+      <b:section id='main-content' maxwidgets='2' name='Main Posts' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:includable id='main'>
+            <b:if cond='data:view.isSingleItem'>
+              <b:loop values='data:posts' var='post'>
+                <article class='vs-article'>
+                  <div class='vs-meta'>
+                    <b:if cond='data:post.labels'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='vs-pill' expr:href='data:label.url'><data:label.name/></a>
+                      </b:loop>
+                    </b:if>
+                    <span>Updated <data:post.date/></span>
+                  </div>
+                  <h1 class='vs-article-title'><data:post.title/></h1>
+                  <div class='vs-article-body'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+            <b:else/>
+              <div class='vs-feed'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='vs-card'>
+                    <div class='vs-meta'>
+                      <b:if cond='data:post.labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='vs-pill' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </b:if>
+                      <span><data:post.date/></span>
+                    </div>
+                    <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <p class='vs-excerpt'><data:post.snippets.short/></p>
+                    <a expr:href='data:post.url' style='font-weight:700;font-size:0.9rem;'>Open quick guide &#8594;</a>
+                  </article>
+                </b:loop>
+              </div>
+              <nav aria-label='Pagination' class='vs-pager'>
+                <b:if cond='data:newerPageUrl'>
+                  <a expr:href='data:newerPageUrl'>&#8592; Newer Tools</a>
+                </b:if>
+                <b:if cond='data:olderPageUrl'>
+                  <a expr:href='data:olderPageUrl'>More Tools &#8594;</a>
+                </b:if>
+              </nav>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <!-- Hybrid Zone 2: Monetag Below-Post / Multitag / In-Page Push -->
+      <div class='vs-ad-inline vs-ad-zone'>
+        <b:section id='ad-monetag-below-post' maxwidgets='2' name='Monetag Below Post / In-Page Push' showaddelement='yes'/>
+      </div>
+    </main>
+
+    <aside class='vs-sidebar' role='complementary'>
+      <!-- Hybrid Zone 3: Adcash Sticky Sidebar Banner -->
+      <div class='vs-ad-zone'>
+        <b:section id='ad-adcash-sidebar' maxwidgets='2' name='Adcash Sidebar Banner' showaddelement='yes'/>
+      </div>
+
+      <!-- Hybrid Zone 4: Direct CPA / Featured Free Tool Offer -->
+      <div class='vs-ad-zone'>
+        <b:section id='ad-cpa-featured' maxwidgets='2' name='CPA &amp; Affiliate Featured Box' showaddelement='yes'/>
+      </div>
+
+      <div class='vs-side-card'>
+        <h3>Daily Free Tools Lab</h3>
+        <p style='margin:0;font-size:0.9rem;color:var(--muted);'>
+          Curated zero-cost AI apps, open-source alternatives, and fast productivity hacks verified for everyday workflows.
+        </p>
+      </div>
+
+      <div class='vs-side-card'>
+        <h3>Browse Categories</h3>
+        <b:section id='sidebar-widgets' name='Sidebar Widgets' showaddelement='yes'/>
+      </div>
+    </aside>
+  </div>
+
+  <footer class='vs-footer' role='contentinfo'>
+    <div class='vs-footer-inner'>
+      <div>&#169; <data:blog.title/> — Free AI Tools &amp; Quick Tech Guides</div>
+      <nav aria-label='Legal Pages' class='vs-footer-links'>
+        <a expr:href='data:blog.homepageUrl + &quot;p/about-us.html&quot;'>About Us</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/contact-us.html&quot;'>Contact</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/terms-of-service.html&quot;'>Terms of Service</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/editorial-policy.html&quot;'>Editorial Policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
