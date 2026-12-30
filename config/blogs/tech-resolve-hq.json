@@ -1,0 +1,95 @@
+{
+  "id": "tech-resolve-hq",
+  "enabled": true,
+  "brandName": "HeadsTek",
+  "tagline": "Practical Tech Fixes, AI Tool Comparisons & Step-by-Step Software Guides",
+  "blogIdEnvVar": "BLOG_ID_TECH_RESOLVE",
+  "blogId": "1199405719988992160",
+  "siteUrl": "https://headstek.blogspot.com",
+  "language": "en-US",
+  "targetMarket": "United States, United Kingdom, Canada, Australia",
+  "editorialPersona": {
+    "teamName": "HeadsTek Editorial Lab",
+    "leadEditor": "Daniel Mercer",
+    "bio": "Systems analyst and SaaS workflow researcher testing Windows troubleshooting fixes, cloud tools, and AI productivity stacks for small teams.",
+    "contactEmail": "editorial@headstek.example.com"
+  },
+  "qualityGate": {
+    "minScore": 85,
+    "minWords": 1400,
+    "maxRevisionAttempts": 2
+  },
+  "pillars": [
+    {
+      "id": "troubleshooting-fixes",
+      "label": "Troubleshooting & Fixes",
+      "weight": 40,
+      "accentColor": "#2563EB",
+      "badgeText": "FIX GUIDE",
+      "seedQueries": [
+        "how to fix windows 11 error",
+        "how to fix chrome err_connection",
+        "how to fix docker desktop not starting windows",
+        "how to fix microsoft teams audio not working",
+        "how to fix outlook error 0x",
+        "how to fix dns_probe_finished_nxdomain",
+        "how to fix excel formula not calculating",
+        "how to fix google drive sync stuck"
+      ]
+    },
+    {
+      "id": "ai-saas-comparisons",
+      "label": "AI & SaaS Comparisons",
+      "weight": 35,
+      "accentColor": "#0F766E",
+      "badgeText": "SAAS & AI",
+      "seedQueries": [
+        "best free alternative to notion for small business",
+        "slack vs microsoft teams pricing small business",
+        "best ai meeting notes tool free tier",
+        "zapier vs make pricing comparison",
+        "best free password manager for teams",
+        "cloudflare pages vs vercel free tier limits",
+        "best affordable crm for freelancers",
+        "google workspace vs microsoft 365 small business"
+      ]
+    },
+    {
+      "id": "howto-productivity",
+      "label": "How-To Guides",
+      "weight": 25,
+      "accentColor": "#7C3AED",
+      "badgeText": "HOW-TO",
+      "seedQueries": [
+        "how to automate invoices in google sheets",
+        "how to speed up windows 11 startup",
+        "how to set up custom domain cloudflare dns",
+        "how to backup gmail emails automatically free",
+        "how to connect webhook to google sheets free",
+        "how to use markdown for team documentation"
+      ]
+    }
+  ],
+  "bootstrapTopics": [
+    {
+      "pillarId": "troubleshooting-fixes",
+      "topic": "How to Fix DNS_PROBE_FINISHED_NXDOMAIN on Windows 11 and Chrome (Step-by-Step)"
+    },
+    {
+      "pillarId": "ai-saas-comparisons",
+      "topic": "Zapier vs Make vs n8n: Real Pricing & Free Tier Comparison for Small Teams"
+    },
+    {
+      "pillarId": "troubleshooting-fixes",
+      "topic": "How to Fix Windows Update Error 0x80070005 Access Denied Without Losing Files"
+    },
+    {
+      "pillarId": "ai-saas-comparisons",
+      "topic": "Best Free Notion Alternatives for Small Business Documentation & SOPs"
+    },
+    {
+      "pillarId": "howto-productivity",
+      "topic": "How to Automate Weekly Reports in Google Sheets Without Paid Add-Ons"
+    }
+  ]
+}
