@@ -1,6 +1,9 @@
 {
   "id": "tech-resolve-hq",
   "enabled": true,
+  "track": "long-term",
+  "pairId": "week-01-tech-ai",
+  "dailyTarget": 3,
   "brandName": "HeadsTek",
   "tagline": "Practical Tech Fixes, AI Tool Comparisons & Step-by-Step Software Guides",
   "blogIdEnvVar": "BLOG_ID_TECH_RESOLVE",
