@@ -1,0 +1,99 @@
+{
+  "id": "viewstack-fast",
+  "enabled": true,
+  "track": "short-term",
+  "pairId": "week-01-tech-ai",
+  "dailyTarget": 5,
+  "monetizationStack": ["Adsterra", "Monetag", "Adcash", "Direct CPA & Affiliates"],
+  "brandName": "ViewStack",
+  "tagline": "Free AI Tools, Quick Tech Hacks & Zero-Cost Software Alternatives",
+  "blogIdEnvVar": "BLOG_ID_VIEWSTACK",
+  "blogId": "6436800863402039562",
+  "siteUrl": "https://viewstackhq.blogspot.com",
+  "language": "en-US",
+  "targetMarket": "United States, United Kingdom, Canada, Australia",
+  "editorialPersona": {
+    "teamName": "ViewStack Research Desk",
+    "leadEditor": "Maya Lin",
+    "bio": "Digital tools curator testing free AI generators, lightweight browser extensions, and no-cost software alternatives for creators and small teams.",
+    "contactEmail": "desk@viewstack.example.com"
+  },
+  "qualityGate": {
+    "minScore": 85,
+    "minWords": 900,
+    "maxRevisionAttempts": 2
+  },
+  "pillars": [
+    {
+      "id": "free-ai-tools",
+      "label": "Free AI Tools",
+      "weight": 40,
+      "accentColor": "#059669",
+      "badgeText": "FREE AI",
+      "seedQueries": [
+        "best free ai image generator no sign up",
+        "free ai pdf summarizer no limit",
+        "best free ai voice generator realistic",
+        "free ai resume builder without watermark",
+        "best free ai video editor online no watermark",
+        "free ai audio enhancer for podcasts",
+        "best free ai chrome extensions for productivity",
+        "free ai slide deck generator from text"
+      ]
+    },
+    {
+      "id": "quick-tech-hacks",
+      "label": "Quick Tech Hacks",
+      "weight": 35,
+      "accentColor": "#D97706",
+      "badgeText": "TECH HACK",
+      "seedQueries": [
+        "best hidden windows 11 shortcuts for productivity",
+        "how to compress pdf without losing quality free",
+        "best free chrome extensions to block distractions",
+        "how to convert webp to png without software",
+        "how to record screen with audio free windows 11",
+        "best free temporary email services for testing",
+        "how to remove image background free online hd",
+        "quick ways to free up google drive storage"
+      ]
+    },
+    {
+      "id": "free-alternatives",
+      "label": "Free Alternatives",
+      "weight": 25,
+      "accentColor": "#0284C7",
+      "badgeText": "FREE ALT",
+      "seedQueries": [
+        "best free alternative to adobe acrobat editor",
+        "best free alternative to canva pro templates",
+        "best free alternative to photoshop browser based",
+        "best free alternative to grammarly premium",
+        "best free alternative to loom screen recorder",
+        "best free alternative to calendly multiple events"
+      ]
+    }
+  ],
+  "bootstrapTopics": [
+    {
+      "pillarId": "free-ai-tools",
+      "topic": "7 Best Free AI PDF Summarizers Without Strict Page Limits"
+    },
+    {
+      "pillarId": "free-alternatives",
+      "topic": "5 Best Free Alternatives to Adobe Acrobat for Editing PDFs Online"
+    },
+    {
+      "pillarId": "quick-tech-hacks",
+      "topic": "How to Record Your Screen With Audio Free on Windows 11 (No Watermark)"
+    },
+    {
+      "pillarId": "free-ai-tools",
+      "topic": "Best Free AI Chrome Extensions That Actually Save Hours Every Week"
+    },
+    {
+      "pillarId": "free-alternatives",
+      "topic": "Best Free Alternatives to Loom for Quick Team Screen Recordings"
+    }
+  ]
+}
