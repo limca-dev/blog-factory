@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='utf-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      <data:blog.title/> — Practical Tech Fixes, AI &amp; SaaS Guides
+    <b:elseif cond='data:view.isSingleItem'/>
+      <data:blog.pageName/> | <data:blog.title/>
+    <b:else/>
+      <data:blog.pageTitle/>
+    </b:if>
+  </title>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --accent: #2563EB;
+      --accent-dark: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --teal-soft: #F0FDFA;
+      --warn-soft: #FFFBEB;
+      --warn-border: #F59E0B;
+      --radius: 12px;
+      --max-w: 1140px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color 0.16s ease; }
+    a:hover { color: var(--accent-dark); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Header & Navigation */
+    .tr-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .tr-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .tr-brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tr-brand:hover { text-decoration: none; color: var(--accent); }
+    .tr-brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .tr-nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .tr-nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 4px 2px;
+    }
+    .tr-nav a:hover { color: var(--accent); text-decoration: none; }
+
+    /* AdSense Slots (collapse cleanly when empty during review) */
+    .tr-ad-slot:empty, .tr-ad-slot .widget:empty { display: none; margin: 0; padding: 0; }
+    .tr-ad-top { max-width: var(--max-w); margin: 16px auto 0; padding: 0 20px; text-align: center; }
+    .tr-ad-inline { margin: 28px 0; text-align: center; }
+
+    /* Layout Grid */
+    .tr-shell {
+      max-width: var(--max-w);
+      margin: 28px auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 36px;
+      align-items: start;
+    }
+    .tr-main { min-width: 0; }
+    .tr-sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 22px; }
+    .tr-side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .tr-side-card h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    /* Post Index Cards */
+    .tr-feed { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .tr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      padding: 24px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tr-card:hover { border-color: #CBD5E1; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); }
+    .tr-card-meta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .tr-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tr-card h2 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.28; letter-spacing: -0.02em; }
+    .tr-card h2 a { color: var(--ink); }
+    .tr-card h2 a:hover { color: var(--accent); text-decoration: none; }
+    .tr-excerpt { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+    .tr-read-more { font-weight: 600; font-size: 0.92rem; }
+
+    /* Single Article */
+    .tr-article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 36px;
+    }
+    .tr-article-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .tr-article-body { max-width: 72ch; }
+    .tr-article-body h2 {
+      margin: 34px 0 12px;
+      font-size: 1.45rem;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .tr-article-body h3 { margin: 24px 0 8px; font-size: 1.15rem; line-height: 1.35; }
+    .tr-article-body p { margin: 0 0 16px; }
+    .tr-article-body ul, .tr-article-body ol { margin: 0 0 18px; padding-left: 22px; }
+    .tr-article-body li { margin-bottom: 8px; }
+
+    /* Rich Content Blocks generated by Blog Factory */
+    .tr-cover { margin: 0 0 24px; }
+    .tr-cover img { width: 100%; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); }
+    .tr-disclosure {
+      background: #F1F5F9;
+      border-left: 3px solid #64748B;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .tr-bluf {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 20px 0 24px;
+      font-size: 1rem;
+    }
+    .tr-takeaways {
+      background: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 22px 0 26px;
+    }
+    .tr-takeaways h3 { margin-top: 0; color: #0F766E; font-size: 1.05rem; }
+    .tr-callout {
+      background: var(--warn-soft);
+      border-left: 4px solid var(--warn-border);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 0.96rem;
+    }
+    .tr-table-wrap { width: 100%; overflow-x: auto; margin: 24px 0; border-radius: 10px; border: 1px solid var(--border); }
+    .tr-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; background: var(--surface); }
+    .tr-table th { background: #F1F5F9; text-align: left; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .tr-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .tr-table tr:last-child td { border-bottom: none; }
+    pre {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin: 18px 0;
+    }
+    code {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.88em;
+      background: #F1F5F9;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    pre code { background: transparent; padding: 0; }
+
+    /* Pagination & Footer */
+    .tr-pager { display: flex; justify-content: space-between; margin-top: 26px; gap: 12px; }
+    .tr-pager a {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .tr-footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 36px 20px;
+      font-size: 0.9rem;
+    }
+    .tr-footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .tr-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .tr-footer-links a { color: #E2E8F0; }
+    .tr-footer-links a:hover { color: #60A5FA; }
+
+    @media (max-width: 920px) {
+      .tr-shell { grid-template-columns: 1fr; }
+      .tr-sidebar { position: static; }
+      .tr-article { padding: 22px 18px; }
+    }
+  ]]></b:skin>
+</head>
+<body>
+  <header class='tr-header' role='banner'>
+    <div class='tr-header-inner'>
+      <a class='tr-brand' expr:href='data:blog.homepageUrl'>
+        <span class='tr-brand-dot'/>
+        <data:blog.title/>
+      </a>
+      <nav aria-label='Primary Categories' class='tr-nav'>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/Troubleshooting%20%26%20Fixes&quot;'>Fixes &amp; Errors</a>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/AI%20%26%20SaaS%20Comparisons&quot;'>AI &amp; SaaS</a>
+        <a expr:href='data:blog.homepageUrl + &quot;search/label/How-To%20Guides&quot;'>How-To Guides</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/about-us.html&quot;'>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AdSense Zone 1: Above-the-Fold Header -->
+  <div class='tr-ad-top tr-ad-slot'>
+    <b:section id='ad-header-top' maxwidgets='1' name='AdSense Header Slot' showaddelement='yes'/>
+  </div>
+
+  <div class='tr-shell'>
+    <main class='tr-main' role='main'>
+      <b:section id='main-content' maxwidgets='2' name='Main Posts' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:includable id='main'>
+            <b:if cond='data:view.isSingleItem'>
+              <b:loop values='data:posts' var='post'>
+                <article class='tr-article'>
+                  <div class='tr-card-meta'>
+                    <b:if cond='data:post.labels'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a class='tr-pill' expr:href='data:label.url'><data:label.name/></a>
+                      </b:loop>
+                    </b:if>
+                    <span>Updated <data:post.date/></span>
+                  </div>
+                  <h1 class='tr-article-title'><data:post.title/></h1>
+                  <div class='tr-article-body'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+            <b:else/>
+              <div class='tr-feed'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='tr-card'>
+                    <div class='tr-card-meta'>
+                      <b:if cond='data:post.labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='tr-pill' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </b:if>
+                      <span><data:post.date/></span>
+                    </div>
+                    <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <p class='tr-excerpt'><data:post.snippets.short/></p>
+                    <a class='tr-read-more' expr:href='data:post.url'>Read step-by-step guide &#8594;</a>
+                  </article>
+                </b:loop>
+              </div>
+              <nav aria-label='Pagination' class='tr-pager'>
+                <b:if cond='data:newerPageUrl'>
+                  <a expr:href='data:newerPageUrl'>&#8592; Newer Guides</a>
+                </b:if>
+                <b:if cond='data:olderPageUrl'>
+                  <a expr:href='data:olderPageUrl'>Older Guides &#8594;</a>
+                </b:if>
+              </nav>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <!-- AdSense Zone 2: Below Post / High-CTR End-of-Article -->
+      <div class='tr-ad-inline tr-ad-slot'>
+        <b:section id='ad-below-post' maxwidgets='2' name='AdSense Below Post Slot' showaddelement='yes'/>
+      </div>
+    </main>
+
+    <aside class='tr-sidebar' role='complementary'>
+      <!-- AdSense Zone 3: Sticky Desktop Sidebar -->
+      <div class='tr-ad-slot'>
+        <b:section id='ad-sidebar-top' maxwidgets='2' name='AdSense Sidebar Slot' showaddelement='yes'/>
+      </div>
+
+      <div class='tr-side-card'>
+        <h3>Editorial Standards</h3>
+        <p style='margin:0;font-size:0.92rem;color:var(--muted);'>
+          Every troubleshooting fix and SaaS comparison is structured around reproducible steps, documented pricing tiers, and practical trade-offs for small teams.
+        </p>
+      </div>
+
+      <div class='tr-side-card'>
+        <h3>Explore Topics</h3>
+        <b:section id='sidebar-widgets' name='Sidebar Widgets' showaddelement='yes'/>
+      </div>
+    </aside>
+  </div>
+
+  <footer class='tr-footer' role='contentinfo'>
+    <div class='tr-footer-inner'>
+      <div>&#169; <data:blog.title/> — Independent Tech &amp; Software Guides</div>
+      <nav aria-label='Legal and Compliance Pages' class='tr-footer-links'>
+        <a expr:href='data:blog.homepageUrl + &quot;p/about-us.html&quot;'>About Us</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/contact-us.html&quot;'>Contact</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/terms-of-service.html&quot;'>Terms of Service</a>
+        <a expr:href='data:blog.homepageUrl + &quot;p/editorial-policy.html&quot;'>Editorial Policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
