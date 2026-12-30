@@ -2,6 +2,21 @@
   "blogs": {
     "tech-resolve-hq": [
       {
+        "id": "7294968405986659430",
+        "title": "How to Connect Webhook to Google Sheets Free (No Paid Tools)",
+        "url": "https://headstek.blogspot.com/2026/12/how-to-connect-webhook-to-google-sheets.html",
+        "pillarId": "howto-productivity",
+        "labels": [
+          "How-To Guides",
+          "Google Sheets",
+          "Webhooks"
+        ],
+        "topic": "how to connect webhook to google sheets free",
+        "score": 100,
+        "coverFile": "show-hn-trackmeld-convert-youtube-playlists-to-spotify-2530.png",
+        "publishedAt": "2026-12-30T12:05:08.073Z"
+      },
+      {
         "id": "4323988640436624667",
         "title": "Automate Google Sheets Weekly Reports Without Paid Add-Ons",
         "url": "https://headstek.blogspot.com/2026/12/automate-google-sheets-weekly-reports.html",
