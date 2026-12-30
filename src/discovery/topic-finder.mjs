@@ -68,14 +68,22 @@ async function fetchRecentHnTechSignals(seedQuery) {
 
 /**
  * Discovers fresh, deduplicated long-tail US queries using free public sources
- * (open-seo + last30days). Falls back cleanly to curated seeds if offline.
+ * (open-seo + last30days). Also deduplicates against siblingItems from the same
+ * pairId so Long-Term and Short-Term twin blogs never cannibalize each other.
  */
-export async function discoverCandidateTopics(blogConfig, pillar, existingItems = []) {
+export async function discoverCandidateTopics(
+  blogConfig,
+  pillar,
+  existingItems = [],
+  siblingItems = []
+) {
   const existingKeys = new Set(
-    existingItems.flatMap((item) => [
-      normalizeTopicKey(item.title),
-      normalizeTopicKey(item.topic || "")
-    ]).filter(Boolean)
+    [...existingItems, ...siblingItems]
+      .flatMap((item) => [
+        normalizeTopicKey(item.title),
+        normalizeTopicKey(item.topic || "")
+      ])
+      .filter(Boolean)
   );
 
   const seeds = [...(pillar.seedQueries || [])];
