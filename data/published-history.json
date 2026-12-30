@@ -2,21 +2,6 @@
   "blogs": {
     "tech-resolve-hq": [
       {
-        "id": "7294968405986659430",
-        "title": "How to Connect Webhook to Google Sheets Free (No Paid Tools)",
-        "url": "https://headstek.blogspot.com/2026/12/how-to-connect-webhook-to-google-sheets.html",
-        "pillarId": "howto-productivity",
-        "labels": [
-          "How-To Guides",
-          "Google Sheets",
-          "Webhooks"
-        ],
-        "topic": "how to connect webhook to google sheets free",
-        "score": 100,
-        "coverFile": "show-hn-trackmeld-convert-youtube-playlists-to-spotify-2530.png",
-        "publishedAt": "2026-12-30T12:05:08.073Z"
-      },
-      {
         "id": "4323988640436624667",
         "title": "Automate Google Sheets Weekly Reports Without Paid Add-Ons",
         "url": "https://headstek.blogspot.com/2026/12/automate-google-sheets-weekly-reports.html",
@@ -85,6 +70,50 @@
         "topic": "How to Fix DNS_PROBE_FINISHED_NXDOMAIN on Windows 11 and Chrome (Step-by-Step)",
         "score": 100,
         "publishedAt": "2026-12-29T20:42:44.553Z"
+      }
+    ],
+    "viewstack-fast": [
+      {
+        "id": "4908414446580708705",
+        "title": "How to Record Windows 11 Screen With Audio Free (No Watermark)",
+        "url": "https://viewstackhq.blogspot.com/2026/12/how-to-record-windows-11-screen-with.html",
+        "pillarId": "quick-tech-hacks",
+        "labels": [
+          "Quick Tech Hacks",
+          "TECH HACK",
+          "WINDOWS 11"
+        ],
+        "topic": "How to Record Your Screen With Audio Free on Windows 11 (No Watermark)",
+        "score": 100,
+        "publishedAt": "2026-12-30T14:26:19.388Z"
+      },
+      {
+        "id": "4831875273583344439",
+        "title": "5 Best Free Alternatives to Adobe Acrobat in 2026",
+        "url": "https://viewstackhq.blogspot.com/2026/12/5-best-free-alternatives-to-adobe.html",
+        "pillarId": "free-alternatives",
+        "labels": [
+          "Free Alternatives",
+          "PDF Tools",
+          "Software Alternatives"
+        ],
+        "topic": "5 Best Free Alternatives to Adobe Acrobat for Editing PDFs Online",
+        "score": 85,
+        "publishedAt": "2026-12-30T14:25:36.290Z"
+      },
+      {
+        "id": "7519520777107580883",
+        "title": "7 Best Free AI PDF Summarizers Without Page Limits",
+        "url": "https://viewstackhq.blogspot.com/2026/12/7-best-free-ai-pdf-summarizers-without.html",
+        "pillarId": "free-ai-tools",
+        "labels": [
+          "Free AI Tools",
+          "FREE AI",
+          "PRODUCTIVITY"
+        ],
+        "topic": "7 Best Free AI PDF Summarizers Without Strict Page Limits",
+        "score": 100,
+        "publishedAt": "2026-12-30T14:24:25.607Z"
       }
     ]
   }
