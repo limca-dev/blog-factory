@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1060" cy="110" r="240" fill="#2563EB" fill-opacity="0.14"/>
+  <circle cx="1120" cy="590" r="190" fill="#2563EB" fill-opacity="0.10"/>
+
+  <!-- Subtle editorial grid frame -->
+  <rect x="44" y="44" width="1112" height="587" rx="20" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="8" rx="4" fill="url(#accentGlow)"/>
+
+  <!-- Pillar Badge -->
+  <rect x="88" y="108" width="210" height="44" rx="8" fill="#2563EB"/>
+  <text x="193" y="137" text-anchor="middle" fill="#FFFFFF" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="1.5">FIX GUIDE</text>
+
+  <!-- Main Title -->
+  <text x="88" y="250" fill="#F8FAFC" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">How to Fix</text>
+    <text x="88" y="326" fill="#F8FAFC" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">DNS_PROBE_FINISHED_NXDOMAIN</text>
+    <text x="88" y="402" fill="#F8FAFC" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">on...</text>
+
+  <!-- Bottom Editorial Footer -->
+  <line x1="88" y1="538" x2="1112" y2="538" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="104" cy="580" r="10" fill="#2563EB"/>
+  <text x="128" y="588" fill="#E2E8F0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="26" font-weight="700">HeadsTek</text>
+  <text x="1112" y="588" text-anchor="end" fill="#94A3B8" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22">Verified Guide  •  Step-by-Step</text>
+</svg>
