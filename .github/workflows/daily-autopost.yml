@@ -1,0 +1,57 @@
+name: Daily Auto-Post Blog Factory
+
+on:
+  schedule:
+    # 3x por dia nos horários comerciais dos EUA (09:15 EST, 14:20 EST, 19:10 EST)
+    - cron: "15 14 * * *"
+    - cron: "20 19 * * *"
+    - cron: "10 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install optional PNG cover renderer
+        run: npm install --no-audit --no-fund
+
+      - name: Human-like random jitter (0-180s on scheduled runs)
+        if: github.event_name == 'schedule'
+        run: |
+          SLEEP_SEC=$((RANDOM % 180))
+          echo "Waiting ${SLEEP_SEC}s for natural publishing cadence..."
+          sleep $SLEEP_SEC
+
+      - name: Generate cover, pass Quality Gate 85+ and publish to Blogger
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOG_ID_TECH_RESOLVE: ${{ secrets.BLOG_ID_TECH_RESOLVE }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GITHUB_REPO_SLUG: ${{ github.repository }}
+        run: npm run post:once
+
+      - name: Commit generated cover image and updated history
+        run: |
+          git config user.name "blog-factory-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/covers data/published-history.json
+          if git diff --cached --quiet; then
+            echo "No new files to commit."
+          else
+            git commit -m "chore(autopost): add generated cover and history [skip ci]"
+            git push
+          fi
