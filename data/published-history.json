@@ -1,0 +1,76 @@
+{
+  "blogs": {
+    "tech-resolve-hq": [
+      {
+        "id": "4323988640436624667",
+        "title": "Automate Google Sheets Weekly Reports Without Paid Add-Ons",
+        "url": "https://headstek.blogspot.com/2026/12/automate-google-sheets-weekly-reports.html",
+        "pillarId": "howto-productivity",
+        "labels": [
+          "How-To Guides",
+          "Google Sheets",
+          "Automation"
+        ],
+        "topic": "How to Automate Weekly Reports in Google Sheets Without Paid Add-Ons",
+        "score": 100,
+        "publishedAt": "2026-12-29T20:47:18.217Z"
+      },
+      {
+        "id": "4044074686458448081",
+        "title": "Best Free Notion Alternatives for SOPs & Small Biz",
+        "url": "https://headstek.blogspot.com/2026/12/best-free-notion-alternatives-for-sops.html",
+        "pillarId": "ai-saas-comparisons",
+        "labels": [
+          "AI & SaaS Comparisons",
+          "SaaS Comparisons",
+          "Small Business Tech"
+        ],
+        "topic": "Best Free Notion Alternatives for Small Business Documentation & SOPs",
+        "score": 100,
+        "publishedAt": "2026-12-29T20:46:39.302Z"
+      },
+      {
+        "id": "710841620211652831",
+        "title": "Fix Windows Update Error 0x80070005 Without Data Loss",
+        "url": "https://headstek.blogspot.com/2026/12/fix-windows-update-error-0x80070005.html",
+        "pillarId": "troubleshooting-fixes",
+        "labels": [
+          "Troubleshooting & Fixes",
+          "Windows Troubleshooting",
+          "IT Support"
+        ],
+        "topic": "How to Fix Windows Update Error 0x80070005 Access Denied Without Losing Files",
+        "score": 85,
+        "publishedAt": "2026-12-29T20:45:55.643Z"
+      },
+      {
+        "id": "2342033960289950427",
+        "title": "Zapier vs Make vs n8n: Real Pricing & Free Tiers Compared",
+        "url": "https://headstek.blogspot.com/2026/12/zapier-vs-make-vs-n8n-real-pricing-free.html",
+        "pillarId": "ai-saas-comparisons",
+        "labels": [
+          "AI & SaaS Comparisons",
+          "SaaS Pricing",
+          "Workflow Automation"
+        ],
+        "topic": "Zapier vs Make vs n8n: Real Pricing & Free Tier Comparison for Small Teams",
+        "score": 100,
+        "publishedAt": "2026-12-29T20:44:59.497Z"
+      },
+      {
+        "id": "7958439923645807109",
+        "title": "Fix DNS_PROBE_FINISHED_NXDOMAIN on Windows 11",
+        "url": "https://headstek.blogspot.com/2026/12/fix-dnsprobefinishednxdomain-on-windows.html",
+        "pillarId": "troubleshooting-fixes",
+        "labels": [
+          "Troubleshooting & Fixes",
+          "Fix Guide",
+          "Windows 11"
+        ],
+        "topic": "How to Fix DNS_PROBE_FINISHED_NXDOMAIN on Windows 11 and Chrome (Step-by-Step)",
+        "score": 100,
+        "publishedAt": "2026-12-29T20:42:44.553Z"
+      }
+    ]
+  }
+}
