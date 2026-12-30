@@ -10,6 +10,7 @@
   "scripts": {
     "auth": "node --use-system-ca scripts/auth-blogger.mjs",
     "bootstrap": "node --use-system-ca scripts/bootstrap-blog.mjs",
+    "new-pair": "node scripts/create-pair.mjs",
     "post:once": "node --use-system-ca scripts/run-autopost.mjs",
     "post:dry-run": "node --use-system-ca scripts/run-autopost.mjs --dry-run",
     "test": "node --test tests/*.test.mjs"
