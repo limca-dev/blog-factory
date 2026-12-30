@@ -57,8 +57,13 @@ export function upsertEnvFile(updates, cwd = process.cwd()) {
 }
 
 export function resolveBlogId(blogConfig) {
-  if (blogConfig.blogIdEnvVar && process.env[blogConfig.blogIdEnvVar]) {
-    return process.env[blogConfig.blogIdEnvVar].trim();
+  const fromEnv = blogConfig.blogIdEnvVar ? String(process.env[blogConfig.blogIdEnvVar] || "").trim() : "";
+  if (/^\d{10,}$/.test(fromEnv)) {
+    return fromEnv;
   }
-  return (blogConfig.blogId || "").trim();
+  const extracted = fromEnv.match(/\b(\d{10,})\b/)?.[1];
+  if (extracted) {
+    return extracted;
+  }
+  return String(blogConfig.blogId || "").trim();
 }
