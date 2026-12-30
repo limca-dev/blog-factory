@@ -2,9 +2,13 @@ name: Daily Auto-Post Blog Factory
 
 on:
   schedule:
-    # 3x por dia nos horários comerciais dos EUA (09:15 EST, 14:20 EST, 19:10 EST)
+    # 5 janelas diárias nos horários comerciais dos EUA:
+    # Blogs Longo Prazo (dailyTarget: 3) postam nas 3 primeiras janelas;
+    # Blogs Curto Prazo (dailyTarget: 5) postam em todas as 5 janelas.
     - cron: "15 14 * * *"
+    - cron: "45 16 * * *"
     - cron: "20 19 * * *"
+    - cron: "50 21 * * *"
     - cron: "10 0 * * *"
   workflow_dispatch:
 
@@ -33,25 +37,28 @@ jobs:
           echo "Waiting ${SLEEP_SEC}s for natural publishing cadence..."
           sleep $SLEEP_SEC
 
-      - name: Generate cover, pass Quality Gate 85+ and publish to Blogger
+      - name: Generate covers, pass Quality Gate 85+ and publish active blogs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           BLOG_ID_TECH_RESOLVE: ${{ secrets.BLOG_ID_TECH_RESOLVE }}
+          BLOG_ID_VIEWSTACK: ${{ secrets.BLOG_ID_VIEWSTACK }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           GITHUB_REPO_SLUG: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run post:once
 
-      - name: Commit generated cover image and updated history
+      - name: Sync updated history back to repository
         run: |
           git config user.name "blog-factory-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add public/covers data/published-history.json
+          git pull --rebase origin main || true
+          git add data/published-history.json
           if git diff --cached --quiet; then
-            echo "No new files to commit."
+            echo "No new history to commit."
           else
-            git commit -m "chore(autopost): add generated cover and history [skip ci]"
+            git commit -m "chore(autopost): update published history [skip ci]"
             git push
           fi
