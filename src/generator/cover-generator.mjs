@@ -128,3 +128,69 @@ export function buildCoverCdnUrl({ repoSlug, blogId, fileName, branch = "main" }
   if (!repoSlug || !fileName) return "";
   return `https://cdn.jsdelivr.net/gh/${repoSlug}@${branch}/public/covers/${blogId}/${fileName}`;
 }
+
+/**
+ * Uploads a generated cover file directly to GitHub BEFORE publishing to Blogger,
+ * returning the immutable commit-pinned jsDelivr URL (zero 404 cache race!).
+ */
+export async function uploadCoverToGitHubAndVerify({
+  repoSlug,
+  githubToken,
+  blogId,
+  fileName,
+  localPath
+}) {
+  if (!repoSlug || !githubToken || !fs.existsSync(localPath)) {
+    return "";
+  }
+  const [owner, repo] = repoSlug.split("/");
+  const relPath = `public/covers/${blogId}/${fileName}`;
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${relPath
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/")}`;
+  const headers = {
+    Authorization: `Bearer ${githubToken}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "blog-factory-cover-uploader",
+    "Content-Type": "application/json"
+  };
+
+  let existingSha = null;
+  const check = await fetch(apiUrl, { headers });
+  if (check.ok) {
+    existingSha = (await check.json()).sha || null;
+  }
+
+  const contentBase64 = fs.readFileSync(localPath).toString("base64");
+  const putRes = await fetch(apiUrl, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      message: `chore(cover): upload ${relPath} [skip ci]`,
+      content: contentBase64,
+      ...(existingSha ? { sha: existingSha } : {})
+    })
+  });
+  if (!putRes.ok) {
+    console.warn(`[Cover] GitHub upload failed (${putRes.status}); skipping unverified cover URL.`);
+    return "";
+  }
+  const putJson = await putRes.json();
+  const commitSha = putJson?.commit?.sha || "main";
+  const cdnUrl = buildCoverCdnUrl({ repoSlug, blogId, fileName, branch: commitSha });
+
+  // Verify HTTP 200 on jsDelivr before embedding in Blogger HTML
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const head = await fetch(cdnUrl, { method: "HEAD" });
+      if (head.ok) return cdnUrl;
+    } catch {
+      // retry
+    }
+    await new Promise((r) => setTimeout(r, 2500 * attempt));
+  }
+  console.warn(`[Cover] CDN did not return HTTP 200 in time for ${cdnUrl}; omitting broken img.`);
+  return "";
+}
