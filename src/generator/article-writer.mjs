@@ -105,6 +105,10 @@ Return ONLY valid JSON matching this exact schema:
 async function draftArticleHtml(ai, { blogConfig, pillar, blueprint, coverImageUrl }) {
   const todayIso = new Date().toISOString().slice(0, 10);
   const bannedList = BANNED_AI_PHRASES.join(", ");
+  const isShortTerm = blogConfig.track === "short-term";
+  const lengthRule = isShortTerm
+    ? "Write 1,000 to 1,350 words (roughly 200-240 words per H2 section) — punchy, high-CTR, fast-scanning guide packed with concrete free tools, limits, direct steps, and practical trade-offs."
+    : "Write 1,750 to 2,200 words (roughly 300-350 words per H2 section) of genuinely useful, concrete technical guidance: exact menus, commands, real pricing tiers, hidden limits, worked examples, and specific trade-offs. Do NOT write a short summary.";
 
   const prompt = `You are ${blogConfig.editorialPersona.leadEditor}, lead technical writer at ${blogConfig.brandName}.
 Write a complete, publish-ready HTML article body for Blogger (NO <html>, <head>, <body>, or <h1> tags — start with the featured image and intro, and use <h2> / <h3> for headings).
@@ -117,12 +121,12 @@ PUBLISH DATE: ${todayIso}
 PILLAR LABEL: ${pillar.label}
 
 STRICT WRITING & SEO RULES:
-1. LENGTH: Write 1,750 to 2,200 words (roughly 300-350 words per H2 section) of genuinely useful, concrete technical guidance: exact menus, commands, real pricing tiers, hidden limits, worked examples, and specific trade-offs. Do NOT write a short summary.
+1. LENGTH: ${lengthRule}
 2. DUMBIFY READABILITY: Short sentences (8-18 words), active voice, everyday plain English, and EVERY <p> paragraph MUST be 2 to 4 lines max (under 65 words). Never write walls of text.
 3. STORYTELLING (ABT): Open with a crisp 2-sentence real-world scenario (And -> But -> Therefore) showing the exact frustration and immediate payoff.
 4. ANTI-AI-WRITING (HARD BAN): NEVER use any of these banned phrases: ${bannedList}. NEVER use "It's not just X — it's Y". Use AT MOST 2 em-dashes (—) in the entire article.
 5. REQUIRED HTML BLOCKS (use these exact CSS classes so our Blogger XML theme styles them cleanly):
-   - Featured Cover (if URL provided): <figure class="tr-cover"><img src="${coverImageUrl}" alt="${escapeHtml(blueprint.winningTitle)}" width="1200" height="675" loading="eager" /></figure>
+   - Featured Cover: ${coverImageUrl ? `Include <figure class="tr-cover"><img src="${coverImageUrl}" alt="${escapeHtml(blueprint.winningTitle)}" width="1200" height="675" loading="eager" /></figure>` : "Do NOT include any <img> or <figure> tag and NEVER invent external Unsplash/stock URLs; our publisher injects the verified cover image automatically."}
    - Direct Answer Box (GEO BLUF) right after intro: <div class="tr-bluf"><strong>Quick Answer:</strong> ...</div>
    - Key Takeaways Box: <div class="tr-takeaways"><h3>Key Takeaways</h3><ul>...</ul></div>
    - Responsive Comparison Table: <div class="tr-table-wrap"><table class="tr-table"><thead>...</thead><tbody>...</tbody></table></div>
