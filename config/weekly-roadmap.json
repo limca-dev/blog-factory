@@ -1,0 +1,54 @@
+{
+  "_comment": "Roadmap sugerido de 4 semanas (1 par por semana: 1 Longo Prazo AdSense + 1 Curto Prazo Híbrido). NENHUM par pode ser criado sem aprovação explícita do usuário para tema e nomes.",
+  "weeks": [
+    {
+      "week": 1,
+      "pairId": "week-01-tech-ai",
+      "theme": "Tech Troubleshooting, AI Tools & SaaS Productivity (US/UK/CA)",
+      "status": "approved_and_active",
+      "longTermBlog": {
+        "brandName": "HeadsTek",
+        "configFile": "config/blogs/tech-resolve-hq.json",
+        "siteUrl": "https://headstek.blogspot.com"
+      },
+      "shortTermBlog": {
+        "brandName": "ViewStack",
+        "configFile": "config/blogs/viewstack-fast.json",
+        "siteUrl": "https://viewstackhq.blogspot.com"
+      }
+    },
+    {
+      "week": 2,
+      "pairId": "week-02-smart-home-energy",
+      "theme": "Smart Home Troubleshooting, HVAC/Solar Costs & Energy Savings (US/UK/CA)",
+      "status": "pending_approval",
+      "estimatedRpmUs": "$18-$38",
+      "suggestedNames": {
+        "longTerm": ["VoltWiseHome", "HomeGridGuide", "EcoBillLab"],
+        "shortTerm": ["QuickHomeFix", "SmartBillHacks", "WattSaverHub"]
+      }
+    },
+    {
+      "week": 3,
+      "pairId": "week-03-smb-finance-tools",
+      "theme": "Small Business Invoicing, Tax Calculators, Freelance Bookkeeping & Banking Tools (US)",
+      "status": "pending_approval",
+      "estimatedRpmUs": "$25-$55",
+      "suggestedNames": {
+        "longTerm": ["LedgerCraftHQ", "SoloTaxStack", "BizFlowMetrics"],
+        "shortTerm": ["FreeBizToolsHQ", "FastInvoiceKit", "CashFlowShortcuts"]
+      }
+    },
+    {
+      "week": 4,
+      "pairId": "week-04-remote-cyber-privacy",
+      "theme": "Remote Work Setup, Cybersecurity Fixes, Password Managers & Privacy/VPN Guides (US/UK/CA)",
+      "status": "pending_approval",
+      "estimatedRpmUs": "$20-$45",
+      "suggestedNames": {
+        "longTerm": ["ShieldDeskHQ", "RemoteSecGuide", "SafeNodeLab"],
+        "shortTerm": ["QuickPrivacyKit", "FreeSecTools", "NetGuardHacks"]
+      }
+    }
+  ]
+}
