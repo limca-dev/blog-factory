@@ -1,0 +1,17 @@
+# Secrets & local environment (NEVER commit!)
+.env
+.env.*
+!.env.example
+
+# Dependencies & caches
+node_modules/
+npm-debug.log*
+
+# Local dry-run previews
+preview/
+tmp/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
