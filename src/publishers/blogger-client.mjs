@@ -117,6 +117,17 @@ export class BloggerClient {
     });
   }
 
+  async patchPost(blogId, postId, { title, content, labels }) {
+    const body = {};
+    if (title !== undefined) body.title = title;
+    if (content !== undefined) body.content = content;
+    if (labels !== undefined) body.labels = labels;
+    return this.request(
+      `/blogs/${encodeURIComponent(blogId)}/posts/${encodeURIComponent(postId)}`,
+      { method: "PATCH", body }
+    );
+  }
+
   async createPage(blogId, { title, content }) {
     return this.request(`/blogs/${encodeURIComponent(blogId)}/pages`, {
       method: "POST",
