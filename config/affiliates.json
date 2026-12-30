@@ -1,0 +1,48 @@
+{
+  "_comment": "Preencha 'affiliateUrl' e mude 'active' para true quando aprovar no programa de afiliados. Enquanto estiver false/vazio, o robô usa links oficiais limpos para maximizar a aprovação do Google AdSense.",
+  "disclosureHtml": "<aside class=\"tr-disclosure\" role=\"note\"><strong>Editorial Disclosure:</strong> Some tool links in this guide are affiliate links. If you sign up through them, we may earn a small commission at no extra cost to you. Our comparisons are based on documented pricing and hands-on criteria.</aside>",
+  "partners": [
+    {
+      "name": "Hostinger",
+      "keywords": ["Hostinger"],
+      "officialUrl": "https://www.hostinger.com/",
+      "affiliateUrl": "",
+      "active": false
+    },
+    {
+      "name": "NordVPN",
+      "keywords": ["NordVPN"],
+      "officialUrl": "https://nordvpn.com/",
+      "affiliateUrl": "",
+      "active": false
+    },
+    {
+      "name": "Notion",
+      "keywords": ["Notion"],
+      "officialUrl": "https://www.notion.so/",
+      "affiliateUrl": "",
+      "active": false
+    },
+    {
+      "name": "Make",
+      "keywords": ["Make.com"],
+      "officialUrl": "https://www.make.com/",
+      "affiliateUrl": "",
+      "active": false
+    },
+    {
+      "name": "ClickUp",
+      "keywords": ["ClickUp"],
+      "officialUrl": "https://clickup.com/",
+      "affiliateUrl": "",
+      "active": false
+    },
+    {
+      "name": "Semrush",
+      "keywords": ["Semrush"],
+      "officialUrl": "https://www.semrush.com/",
+      "affiliateUrl": "",
+      "active": false
+    }
+  ]
+}
